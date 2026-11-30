@@ -52,7 +52,8 @@ class ProjectIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.name").value("Integration Project"))
                 .andExpect(jsonPath("$.slug").value("int-project"))
-                .andExpect(jsonPath("$.organizationId").value(orgId.toString()));
+                .andExpect(jsonPath("$.organizationId").value(orgId.toString()))
+                .andExpect(jsonPath("$.createdAt").isNotEmpty());
     }
 
     @Test

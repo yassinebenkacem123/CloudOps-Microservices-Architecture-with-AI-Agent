@@ -34,7 +34,7 @@ public class ProjectServiceImpl implements IProjectService {
         }
 
         Project project = projectMapper.toEntity(request);
-        Project savedProject = projectRepo.save(project);
+        Project savedProject = projectRepo.saveAndFlush(project);
         ProjectResponse response = projectMapper.toResponse(savedProject);
         response.setCreatedBy(createdBy);
         

@@ -1,5 +1,9 @@
 server:
   port: 8071
+  error:
+    include-stacktrace: never
+    include-exception: false
+    include-message: always
 
 
 spring:
@@ -7,9 +11,12 @@ spring:
     name: gateway
   cloud:
     gateway:
+      discovery:
+        locator:
+          lower-case-service-id: true
       routes:
         - id: project-service-route
-          uri: lb://projectService
+          uri: lb://PROJECTSERVICE
           predicates:
             - Path=/api/v1/project/**, /api/v1/projects/**
 eureka:
