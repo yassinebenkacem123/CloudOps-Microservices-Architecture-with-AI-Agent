@@ -36,7 +36,7 @@ public class EnvironmentServiceImpl implements IEnvironmentService {
 
         Environment environment = environmentMapper.toEntity(request);
         environment.setProject(project);
-        return environmentMapper.toResponse(environmentRepo.save(environment));
+        return environmentMapper.toResponse(environmentRepo.saveAndFlush(environment));
     }
 
     @Override
@@ -70,7 +70,7 @@ public class EnvironmentServiceImpl implements IEnvironmentService {
         }
 
         environmentMapper.updateEntityFromDto(request, environment);
-        return environmentMapper.toResponse(environmentRepo.save(environment));
+        return environmentMapper.toResponse(environmentRepo.saveAndFlush(environment));
     }
 
     @Override

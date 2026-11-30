@@ -47,7 +47,7 @@ public class SourceRepoServiceImpl implements ISourceRepoService {
                     return newRepo;
                 });
 
-        return sourceRepoMapper.toResponse(sourceRepositoryRepo.save(repository));
+        return sourceRepoMapper.toResponse(sourceRepositoryRepo.saveAndFlush(repository));
     }
 
     @Override

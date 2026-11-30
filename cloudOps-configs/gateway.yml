@@ -5,20 +5,24 @@ server:
     include-exception: false
     include-message: always
 
-
 spring:
   application:
     name: gateway
+
   cloud:
     gateway:
       discovery:
         locator:
+          enabled: true
           lower-case-service-id: true
       routes:
         - id: project-service-route
           uri: lb://PROJECTSERVICE
           predicates:
-            - Path=/api/v1/project/**, /api/v1/projects/**
+            - Path=/projectservice/api/v1/project/**,/projectservice/api/v1/projects/**
+          filters:
+            - StripPrefix=1
+
 eureka:
   client:
     service-url:

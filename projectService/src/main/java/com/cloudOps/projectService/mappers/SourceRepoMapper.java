@@ -28,6 +28,8 @@ public class SourceRepoMapper {
                 .defaultBranch(repository.getDefaultBranch())
                 .rootDirectory(repository.getRootDirectory())
                 .credentialRefrence(repository.getCredentialRefrence())
+                .createdAt(repository.getCreatedAt())
+                .updatedAt(repository.getUpdatedAt())
                 .build();
     }
 
