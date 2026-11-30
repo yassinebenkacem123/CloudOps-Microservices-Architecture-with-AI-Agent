@@ -132,4 +132,33 @@ class ProjectIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ARCHIVED"));
     }
+
+    @Test
+    void shouldUpdateProjectSuccessfully() throws Exception {
+        UUID orgId = UUID.randomUUID();
+        ProjectDTO createRequest = new ProjectDTO();
+        createRequest.setName("Initial Project");
+        createRequest.setSlug("initial-project");
+        createRequest.setOrganizationId(orgId);
+
+        String responseJson = mockMvc.perform(post("/api/v1/project/create")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(createRequest)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+
+        UUID projectId = UUID.fromString(objectMapper.readTree(responseJson).get("projectId").asText());
+
+        ProjectDTO updateRequest = new ProjectDTO();
+        updateRequest.setName("Updated Name");
+        updateRequest.setSlug("updated-slug");
+        updateRequest.setOrganizationId(orgId);
+
+        mockMvc.perform(put("/api/v1/project/update/" + projectId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateRequest)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Updated Name"))
+                .andExpect(jsonPath("$.updatedAt").isNotEmpty());
+    }
 }

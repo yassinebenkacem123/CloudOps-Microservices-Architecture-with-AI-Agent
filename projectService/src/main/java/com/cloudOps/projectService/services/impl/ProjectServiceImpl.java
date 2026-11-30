@@ -73,7 +73,7 @@ public class ProjectServiceImpl implements IProjectService {
         }
 
         projectMapper.updateEntityFromDto(request, existingProject);
-        Project updatedProject = projectRepo.save(existingProject);
+        Project updatedProject = projectRepo.saveAndFlush(existingProject);
         return projectMapper.toResponse(updatedProject);
     }
 

@@ -6,13 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="d1eaece2-7bb8-4c54-ba08-b01e16b4329d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cloudOps-configs/gateway.yml" beforeDir="false" afterPath="$PROJECT_DIR$/cloudOps-configs/gateway.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/dto/SourceRepositoryResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/dto/SourceRepositoryResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/mappers/SourceRepoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/mappers/SourceRepoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/models/Environment.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/models/Environment.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/models/SourceRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/models/SourceRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/EnvironmentServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/EnvironmentServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/SourceRepoServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/SourceRepoServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,22 +127,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Spring Boot.ProjectServiceApplication">
-    <configuration name="GatewayApplicationTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="gateway" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.cloudOps.gateway.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.cloudOps.gateway" />
-      <option name="MAIN_CLASS_NAME" value="com.cloudOps.gateway.GatewayApplicationTests" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="JUnit.ProjectIntegrationTest">
     <configuration name="ProjectControllerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectService" />
       <extension name="coverage">
@@ -211,6 +190,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="ProjectIntegrationTest.shouldUpdateProjectSuccessfully" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectService" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cloudOps.projectService.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cloudOps.projectService" />
+      <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.ProjectIntegrationTest" />
+      <option name="METHOD_NAME" value="shouldUpdateProjectSuccessfully" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ConfigServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="configServer" />
@@ -246,10 +241,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.ProjectIntegrationTest" />
+        <item itemvalue="JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully" />
         <item itemvalue="JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully" />
         <item itemvalue="JUnit.ProjectControllerTest" />
         <item itemvalue="JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest" />
-        <item itemvalue="JUnit.GatewayApplicationTests" />
       </list>
     </recent_temporary>
   </component>
@@ -280,7 +275,7 @@
       <workItem from="1795953354480" duration="201000" />
       <workItem from="1796039827785" duration="1175000" />
       <workItem from="1796066567279" duration="6751000" />
-      <workItem from="1796074674425" duration="2695000" />
+      <workItem from="1796074674425" duration="3389000" />
     </task>
     <servers />
   </component>
