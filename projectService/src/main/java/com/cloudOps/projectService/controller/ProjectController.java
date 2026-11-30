@@ -48,7 +48,7 @@ public class ProjectController {
     }
 
     // get all projects by organization id
-    @GetMapping
+    @GetMapping("/getAll")
     public ResponseEntity<List<ProjectResponse>> getProjects(
             @RequestParam(required = false) UUID organizationId
     ){
