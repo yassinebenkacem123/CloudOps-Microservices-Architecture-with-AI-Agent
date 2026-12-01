@@ -74,27 +74,27 @@ class SourceRepoServiceImplTest {
         when(projectRepo.findById(projectId)).thenReturn(Optional.of(project));
         when(sourceRepositoryRepo.findByProjectProjectId(projectId)).thenReturn(Optional.empty());
         when(sourceRepoMapper.toEntity(repositoryDTO)).thenReturn(repository);
-        when(sourceRepositoryRepo.save(any(SourceRepository.class))).thenReturn(repository);
+        when(sourceRepositoryRepo.saveAndFlush(any(SourceRepository.class))).thenReturn(repository);
         when(sourceRepoMapper.toResponse(repository)).thenReturn(repositoryResponse);
 
         SourceRepositoryResponse result = sourceRepoService.createOrUpdateRepository(projectId, repositoryDTO);
 
         assertNotNull(result);
-        verify(sourceRepositoryRepo).save(any(SourceRepository.class));
+        verify(sourceRepositoryRepo).saveAndFlush(any(SourceRepository.class));
     }
 
     @Test
     void createOrUpdateRepository_Update_Success() {
         when(projectRepo.findById(projectId)).thenReturn(Optional.of(project));
         when(sourceRepositoryRepo.findByProjectProjectId(projectId)).thenReturn(Optional.of(repository));
-        when(sourceRepositoryRepo.save(any(SourceRepository.class))).thenReturn(repository);
+        when(sourceRepositoryRepo.saveAndFlush(any(SourceRepository.class))).thenReturn(repository);
         when(sourceRepoMapper.toResponse(repository)).thenReturn(repositoryResponse);
 
         SourceRepositoryResponse result = sourceRepoService.createOrUpdateRepository(projectId, repositoryDTO);
 
         assertNotNull(result);
         verify(sourceRepoMapper).updateEntityFromDto(eq(repositoryDTO), eq(repository));
-        verify(sourceRepositoryRepo).save(repository);
+        verify(sourceRepositoryRepo).saveAndFlush(repository);
     }
 
     @Test

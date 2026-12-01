@@ -6,14 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="d1eaece2-7bb8-4c54-ba08-b01e16b4329d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/ProjectServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/ProjectServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/controller/ProjectController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/repository/ProjectRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/repository/ProjectRepo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/IProjectService.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/IProjectService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/ProjectServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/ProjectServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/controller/ProjectControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/controller/ProjectControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/ProjectServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/ProjectServiceImplTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/EnvironmentServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/EnvironmentServiceImplTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/SourceRepoServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/SourceRepoServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +20,7 @@
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="131" />
+    <option name="cachedIndexableFilesCount" value="133" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -94,49 +88,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.GatewayApplicationTests.executor": "Run",
-    "JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest.executor": "Run",
-    "JUnit.ProjectControllerTest.executor": "Run",
-    "JUnit.ProjectIntegrationTest.executor": "Run",
-    "JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully.executor": "Run",
-    "JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization.executor": "Run",
-    "JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully.executor": "Run",
-    "JUnit.ProjectServiceImplTest.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.ConfigServerApplication.executor": "Run",
-    "Spring Boot.EurekaServerApplication.executor": "Run",
-    "Spring Boot.GatewayApplication.executor": "Run",
-    "Spring Boot.ProjectServiceApplication.executor": "Run",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "project-service",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "run.configurations.included.in.services": "true",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.GatewayApplicationTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ProjectServiceImplTest.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.ConfigServerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.EurekaServerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.GatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.ProjectServiceApplication.executor&quot;: &quot;Run&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;project-service&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager" selected="JUnit.ProjectIntegrationTest">
+}</component>
+  <component name="RunManager" selected="Spring Boot.EurekaServerApplication">
     <configuration name="ProjectControllerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectService" />
       <extension name="coverage">
@@ -284,6 +278,7 @@
       <workItem from="1796039827785" duration="1175000" />
       <workItem from="1796066567279" duration="6751000" />
       <workItem from="1796074674425" duration="4697000" />
+      <workItem from="1796144874092" duration="1625000" />
     </task>
     <servers />
   </component>

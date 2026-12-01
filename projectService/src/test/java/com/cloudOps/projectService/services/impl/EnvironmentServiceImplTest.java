@@ -76,14 +76,14 @@ class EnvironmentServiceImplTest {
         when(projectRepo.findById(projectId)).thenReturn(Optional.of(project));
         when(environmentRepo.existsByProjectProjectIdAndName(projectId, environmentDTO.getName())).thenReturn(false);
         when(environmentMapper.toEntity(environmentDTO)).thenReturn(environment);
-        when(environmentRepo.save(any(Environment.class))).thenReturn(environment);
+        when(environmentRepo.saveAndFlush(any(Environment.class))).thenReturn(environment);
         when(environmentMapper.toResponse(environment)).thenReturn(environmentResponse);
 
         EnvironmentResponse result = environmentService.createEnvironment(projectId, environmentDTO);
 
         assertNotNull(result);
         assertEquals("Production", result.getName());
-        verify(environmentRepo).save(any(Environment.class));
+        verify(environmentRepo).saveAndFlush(any(Environment.class));
     }
 
     @Test
