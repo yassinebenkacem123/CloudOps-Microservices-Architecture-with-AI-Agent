@@ -1,0 +1,91 @@
+services:
+############### DATABASE SERVICE #####################
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: projectDb
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d projectDb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cloudops-net
+
+
+
+############### CONFIG SERVER SERVICE #####################
+  configserver:
+    image: yassinandkingo/configserver
+    container_name: configserver
+    ports:
+      - "8888:8888"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - cloudops-net
+    environment:
+      SPRING_PROFILES_ACTIVE: native
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: "file:/config-repo"
+    volumes:
+      - ../../cloudOps-configs:/config-repo
+
+
+
+############### EUREKA SERVER SERVICE #####################
+  eurekaserver:
+    image: yassinandkingo/eurekaserver
+    container_name: eurekaserver
+    ports:
+      - "8070:8070"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8070/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    extends:
+      file: common-config.yml
+      service: common-microservice
+    environment:
+      SPRING_APPLICATION_NAME: "eurekaServer"
+
+
+############## CLOUDOPS SERVICES #####################
+  projectservice:
+    image: yassinandkingo/projectservice
+    container_name: projectservice
+    # Port 8080 is NOT mapped to the host to ensure it's only accessible via Gateway
+    extends:
+      file: common-config.yml
+      service: common-microservice
+    environment:
+      SPRING_APPLICATION_NAME: "PROJECTSERVICE"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/projectDb"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+############### GATEWAY SERVICE #####################
+  gateway:
+    image: yassinandkingo/gateway
+    container_name: gateway
+    ports:
+      - "8071:8071"
+    extends:
+      file: common-config.yml
+      service: common-microservice
+    environment:
+      SPRING_APPLICATION_NAME: "gateway"
+
+networks:
+  cloudops-net:
+    driver: bridge

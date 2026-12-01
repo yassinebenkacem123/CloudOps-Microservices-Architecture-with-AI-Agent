@@ -1,0 +1,17 @@
+services:
+  common-microservice:
+    networks:
+      - cloudops-net
+    environment:
+      SPRING_CONFIG_IMPORT: "configserver:http://configserver:8888"
+      SPRING_PROFILES_ACTIVE: "default"
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eurekaserver:8070/eureka/"
+    depends_on:
+      configserver:
+        condition: service_healthy
+      eurekaserver:
+        condition: service_healthy
+
+networks:
+  cloudops-net:
+    driver: bridge
