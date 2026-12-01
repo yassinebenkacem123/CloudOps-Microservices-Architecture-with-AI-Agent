@@ -9,8 +9,6 @@ services:
     depends_on:
       configserver:
         condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
 
 networks:
   cloudops-net:

@@ -70,6 +70,8 @@ services:
       SPRING_APPLICATION_NAME: "PROJECTSERVICE"
       SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/projectDb"
     depends_on:
+      eurekaserver:
+        condition: service_healthy
       postgres:
         condition: service_healthy
 
@@ -85,6 +87,9 @@ services:
       service: common-microservice
     environment:
       SPRING_APPLICATION_NAME: "gateway"
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
 
 networks:
   cloudops-net:
