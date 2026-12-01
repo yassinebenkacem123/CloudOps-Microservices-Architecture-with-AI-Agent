@@ -42,8 +42,8 @@ public class ProjectServiceImpl implements IProjectService {
     }
 
     @Override
-    public ProjectResponse getProjectById(java.util.UUID projectId) {
-        Project project = projectRepo.findById(projectId)
+    public ProjectResponse getProjectById(UUID projectId, UUID organizationId) {
+        Project project = projectRepo.findByProjectIdAndOrganizationId(projectId, organizationId)
                 .orElseThrow(() -> new ProjectNotFoundException(
                         "Project", "id", projectId.toString()
                 ));

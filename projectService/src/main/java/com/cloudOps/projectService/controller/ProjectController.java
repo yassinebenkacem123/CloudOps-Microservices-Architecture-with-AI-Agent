@@ -37,13 +37,13 @@ public class ProjectController {
 
 
     // get project by id
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ProjectResponse> getProjectById(
-            @PathVariable("id") UUID projectId
-
+            @PathVariable("id") UUID projectId,
+            @RequestHeader("X-Organization-Id") UUID organizationId
     ){
         return ResponseEntity.ok(
-                projectService.getProjectById(projectId)
+                projectService.getProjectById(projectId, organizationId)
         );
     }
 

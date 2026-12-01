@@ -63,7 +63,7 @@ class ProjectServiceImplTest {
     void createProject_Success() {
         when(projectRepo.existsByOrganizationIdAndSlug(orgId, "test-project")).thenReturn(false);
         when(projectMapper.toEntity(request)).thenReturn(project);
-        when(projectRepo.save(any(Project.class))).thenReturn(project);
+        when(projectRepo.saveAndFlush(any(Project.class))).thenReturn(project);
         when(projectMapper.toResponse(project)).thenReturn(response);
 
         ProjectResponse result = projectService.createProject(request, "test-user");
@@ -71,7 +71,7 @@ class ProjectServiceImplTest {
         assertNotNull(result);
         assertEquals(project.getProjectId(), result.getProjectId());
         assertEquals("test-user", result.getCreatedBy());
-        verify(projectRepo).save(any(Project.class));
+        verify(projectRepo).saveAndFlush(any(Project.class));
     }
 
     @Test
@@ -88,23 +88,23 @@ class ProjectServiceImplTest {
     @Test
     void getProjectById_Success() {
         UUID projectId = project.getProjectId();
-        when(projectRepo.findById(projectId)).thenReturn(java.util.Optional.of(project));
+        when(projectRepo.findByProjectIdAndOrganizationId(projectId, orgId)).thenReturn(java.util.Optional.of(project));
         when(projectMapper.toResponse(project)).thenReturn(response);
 
-        ProjectResponse result = projectService.getProjectById(projectId);
+        ProjectResponse result = projectService.getProjectById(projectId, orgId);
 
         assertNotNull(result);
         assertEquals(projectId, result.getProjectId());
-        verify(projectRepo).findById(projectId);
+        verify(projectRepo).findByProjectIdAndOrganizationId(projectId, orgId);
     }
 
     @Test
     void getProjectById_NotFound_ThrowsException() {
         UUID projectId = UUID.randomUUID();
-        when(projectRepo.findById(projectId)).thenReturn(java.util.Optional.empty());
+        when(projectRepo.findByProjectIdAndOrganizationId(projectId, orgId)).thenReturn(java.util.Optional.empty());
 
         assertThrows(com.cloudOps.projectService.exception.ProjectNotFoundException.class, () -> {
-            projectService.getProjectById(projectId);
+            projectService.getProjectById(projectId, orgId);
         });
     }
 
@@ -131,13 +131,13 @@ class ProjectServiceImplTest {
 
         when(projectRepo.findById(projectId)).thenReturn(java.util.Optional.of(project));
         when(projectRepo.existsByOrganizationIdAndSlug(orgId, "updated-slug")).thenReturn(false);
-        when(projectRepo.save(any(Project.class))).thenReturn(project);
+        when(projectRepo.saveAndFlush(any(Project.class))).thenReturn(project);
         when(projectMapper.toResponse(any(Project.class))).thenReturn(response);
 
         ProjectResponse result = projectService.updateProject(projectId, updateRequest);
 
         assertNotNull(result);
-        verify(projectRepo).save(any(Project.class));
+        verify(projectRepo).saveAndFlush(any(Project.class));
         verify(projectMapper).updateEntityFromDto(eq(updateRequest), any(Project.class));
     }
 

@@ -73,6 +73,32 @@ class ProjectControllerTest {
     }
 
     @Test
+    void getProjectById_Success() throws Exception {
+        UUID orgId = UUID.randomUUID();
+        UUID projectId = UUID.randomUUID();
+        ProjectResponse response = new ProjectResponse();
+        response.setProjectId(projectId);
+        response.setName("Test Project");
+        response.setOrganizationId(orgId);
+
+        when(projectService.getProjectById(projectId, orgId)).thenReturn(response);
+
+        mockMvc.perform(get("/api/v1/project/" + projectId)
+                        .header("X-Organization-Id", orgId.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.projectId").value(projectId.toString()))
+                .andExpect(jsonPath("$.name").value("Test Project"));
+    }
+
+    @Test
+    void getProjectById_MissingHeader_ReturnsBadRequest() throws Exception {
+        UUID projectId = UUID.randomUUID();
+
+        mockMvc.perform(get("/api/v1/project/" + projectId))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void getProjectsByOrganization_Success() throws Exception {
         UUID orgId = UUID.randomUUID();
         ProjectResponse response = new ProjectResponse();
@@ -82,7 +108,7 @@ class ProjectControllerTest {
 
         when(projectService.getProjectsByOrganization(orgId)).thenReturn(List.of(response));
 
-        mockMvc.perform(get("/api/v1/project")
+        mockMvc.perform(get("/api/v1/project/getAll")
                         .param("organizationId", orgId.toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.size()").value(1))

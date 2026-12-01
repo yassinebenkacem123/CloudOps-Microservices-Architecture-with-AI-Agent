@@ -5,7 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d1eaece2-7bb8-4c54-ba08-b01e16b4329d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/ProjectServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/ProjectServiceApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/controller/ProjectController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/repository/ProjectRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/repository/ProjectRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/IProjectService.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/IProjectService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/ProjectServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/java/com/cloudOps/projectService/services/impl/ProjectServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/ProjectIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/controller/ProjectControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/controller/ProjectControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/ProjectServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/test/java/com/cloudOps/projectService/services/impl/ProjectServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,6 +101,7 @@
     "JUnit.ProjectControllerTest.executor": "Run",
     "JUnit.ProjectIntegrationTest.executor": "Run",
     "JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully.executor": "Run",
+    "JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization.executor": "Run",
     "JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully.executor": "Run",
     "JUnit.ProjectServiceImplTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -143,22 +152,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="projectService" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.cloudOps.projectService.controller.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.cloudOps.projectService.controller" />
-      <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.controller.ProjectControllerTest" />
-      <option name="METHOD_NAME" value="createProject_InvalidUUID_ReturnsBadRequest" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="ProjectIntegrationTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectService" />
       <extension name="coverage">
@@ -174,7 +167,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ProjectIntegrationTest.shouldCreateProjectSuccessfully" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectService" />
       <extension name="coverage">
         <pattern>
@@ -184,7 +177,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.cloudOps.projectService" />
       <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.ProjectIntegrationTest" />
-      <option name="METHOD_NAME" value="shouldCreateProjectSuccessfully" />
+      <option name="METHOD_NAME" value="shouldReturnNotFoundWhenGettingProjectWithWrongOrganization" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -202,6 +195,21 @@
       <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.ProjectIntegrationTest" />
       <option name="METHOD_NAME" value="shouldUpdateProjectSuccessfully" />
       <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProjectServiceImplTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="projectService" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cloudOps.projectService.services.impl.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cloudOps.projectService.services.impl" />
+      <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.services.impl.ProjectServiceImplTest" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -241,10 +249,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.ProjectIntegrationTest" />
-        <item itemvalue="JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully" />
-        <item itemvalue="JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully" />
+        <item itemvalue="JUnit.ProjectServiceImplTest" />
         <item itemvalue="JUnit.ProjectControllerTest" />
-        <item itemvalue="JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest" />
+        <item itemvalue="JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization" />
+        <item itemvalue="JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully" />
       </list>
     </recent_temporary>
   </component>
@@ -275,7 +283,7 @@
       <workItem from="1795953354480" duration="201000" />
       <workItem from="1796039827785" duration="1175000" />
       <workItem from="1796066567279" duration="6751000" />
-      <workItem from="1796074674425" duration="3731000" />
+      <workItem from="1796074674425" duration="4697000" />
     </task>
     <servers />
   </component>

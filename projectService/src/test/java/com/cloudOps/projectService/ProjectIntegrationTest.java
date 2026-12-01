@@ -101,7 +101,7 @@ class ProjectIntegrationTest {
                         .content(objectMapper.writeValueAsString(p2)))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(get("/api/v1/project")
+        mockMvc.perform(get("/api/v1/project/getAll")
                         .param("organizationId", orgId.toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.size()").value(2))
@@ -128,9 +128,40 @@ class ProjectIntegrationTest {
         mockMvc.perform(delete("/api/v1/project/" + projectId))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(post("/api/v1/project/" + projectId))
+        mockMvc.perform(get("/api/v1/project/" + projectId)
+                        .header("X-Organization-Id", orgId.toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ARCHIVED"));
+    }
+
+    @Test
+    void shouldReturnNotFoundWhenGettingProjectWithWrongOrganization() throws Exception {
+        UUID orgId1 = UUID.randomUUID();
+        UUID orgId2 = UUID.randomUUID();
+
+        ProjectDTO request = new ProjectDTO();
+        request.setName("Org 1 Project");
+        request.setSlug("org1-project");
+        request.setOrganizationId(orgId1);
+
+        String responseJson = mockMvc.perform(post("/api/v1/project/create")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+
+        UUID projectId = UUID.fromString(objectMapper.readTree(responseJson).get("projectId").asText());
+
+        // Attempt to get project with wrong organization ID
+        mockMvc.perform(get("/api/v1/project/" + projectId)
+                        .header("X-Organization-Id", orgId2.toString()))
+                .andExpect(status().isNotFound());
+
+        // Successfully get project with correct organization ID
+        mockMvc.perform(get("/api/v1/project/" + projectId)
+                        .header("X-Organization-Id", orgId1.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.projectId").value(projectId.toString()));
     }
 
     @Test

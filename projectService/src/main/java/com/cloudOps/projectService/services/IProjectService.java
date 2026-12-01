@@ -9,7 +9,7 @@ import java.util.UUID;
 public interface IProjectService {
     ProjectResponse createProject(ProjectDTO request, String createdBy);
 
-    ProjectResponse getProjectById(UUID projectId);
+    ProjectResponse getProjectById(UUID projectId, UUID organizationId);
 
     List<ProjectResponse> getProjectsByOrganization(UUID organizationId);
 
