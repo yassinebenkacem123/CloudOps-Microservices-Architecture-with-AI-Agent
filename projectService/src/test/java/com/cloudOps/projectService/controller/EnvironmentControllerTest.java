@@ -71,4 +71,11 @@ class EnvironmentControllerTest {
                 .andExpect(jsonPath("$.size()").value(1))
                 .andExpect(jsonPath("$[0].name").value("Staging"));
     }
+
+    @Test
+    void testEndpoint_ReturnsWorkingMessage() throws Exception {
+        mockMvc.perform(get("/api/v1/projects/" + UUID.randomUUID() + "/environments/test"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("EnvironmentController is working!"));
+    }
 }

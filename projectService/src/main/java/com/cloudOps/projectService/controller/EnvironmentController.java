@@ -53,4 +53,10 @@ public class EnvironmentController {
             @PathVariable UUID environmentId) {
         environmentService.deleteEnvironment(projectId, environmentId);
     }
+
+    // endpoint for testing
+    @GetMapping("/test")
+    public String testEndpoint() {
+        return "EnvironmentController is working!";
+    }
 }
