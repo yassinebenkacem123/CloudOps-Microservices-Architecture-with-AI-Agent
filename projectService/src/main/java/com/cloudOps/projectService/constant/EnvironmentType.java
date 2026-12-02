@@ -4,5 +4,7 @@ public enum EnvironmentType {
     DEVELOPMENT,
     STAGING,
     PRODUCTION,
-    PREVIEW
+    PREVIEW,
+    TESTING,
+
 }
