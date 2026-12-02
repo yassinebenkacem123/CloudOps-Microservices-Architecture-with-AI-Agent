@@ -71,4 +71,5 @@ class EnvironmentControllerTest {
                 .andExpect(jsonPath("$.size()").value(1))
                 .andExpect(jsonPath("$[0].name").value("Staging"));
     }
+
 }
