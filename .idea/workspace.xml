@@ -3,13 +3,27 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="gpt-5.6-sol" />
+    <option name="selectedProviderName" value="OpenAI" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="d1eaece2-7bb8-4c54-ba08-b01e16b4329d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/docker-compose/default/common-config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.agents/skills/github-actions/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/.agents/skills/github-actions/SKILL.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cloudOps-configs/eurekaServer.yml" beforeDir="false" afterPath="$PROJECT_DIR$/cloudOps-configs/eurekaServer.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configServer/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/configServer/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose/default/common-config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose/default/common-config.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose/default/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose/default/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eurekaServer/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/eurekaServer/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eurekaServer/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/eurekaServer/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/main/resources/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/projectService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/projectService/src/main/resources/application-default.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/projectService/src/main/resources/application-default.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +36,7 @@
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="133" />
+    <option name="cachedIndexableFilesCount" value="152" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -37,6 +51,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -57,7 +75,6 @@
     <option name="inlineTemplate">
       <template>
         <option name="ensembleEnabled" value="true" />
-        <option name="ensembleTierId" value="balance" />
         <option name="modeId" value="Ask" />
         <option name="model">
           <model>
@@ -71,13 +88,13 @@
     </option>
     <option name="panelTemplate">
       <template>
-        <option name="ensembleEnabled" value="true" />
-        <option name="ensembleTierId" value="balance" />
+        <option name="fusionEnabled" value="false" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
-            <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="ensemble" />
+            <option name="modelProviderName" value="OpenAI" />
+            <option name="modelType" value="byok_id" />
+            <option name="modelValue" value="gpt-5.6-sol" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -90,49 +107,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.GatewayApplicationTests.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProjectServiceImplTest.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.ConfigServerApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.EurekaServerApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.GatewayApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.ProjectServiceApplication.executor&quot;: &quot;Run&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;project-service&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.default: Compose Deployment.executor": "Run",
+    "JUnit.GatewayApplicationTests.executor": "Run",
+    "JUnit.ProjectControllerTest.createProject_InvalidUUID_ReturnsBadRequest.executor": "Run",
+    "JUnit.ProjectControllerTest.executor": "Run",
+    "JUnit.ProjectIntegrationTest.executor": "Run",
+    "JUnit.ProjectIntegrationTest.shouldCreateProjectSuccessfully.executor": "Run",
+    "JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization.executor": "Run",
+    "JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully.executor": "Run",
+    "JUnit.ProjectServiceImplTest.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.ConfigServerApplication.executor": "Run",
+    "Spring Boot.EurekaServerApplication.executor": "Run",
+    "Spring Boot.GatewayApplication.executor": "Run",
+    "Spring Boot.ProjectServiceApplication.executor": "Run",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
-  <component name="RunManager" selected="Spring Boot.ProjectServiceApplication">
+}]]></component>
+  <component name="RunManager" selected="Docker.default: Compose Deployment">
     <configuration name="ProjectControllerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="projectService" />
       <extension name="coverage">
@@ -174,22 +193,6 @@
       <option name="PACKAGE_NAME" value="com.cloudOps.projectService" />
       <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.ProjectIntegrationTest" />
       <option name="METHOD_NAME" value="shouldReturnNotFoundWhenGettingProjectWithWrongOrganization" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ProjectIntegrationTest.shouldUpdateProjectSuccessfully" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="projectService" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.cloudOps.projectService.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.cloudOps.projectService" />
-      <option name="MAIN_CLASS_NAME" value="com.cloudOps.projectService.ProjectIntegrationTest" />
-      <option name="METHOD_NAME" value="shouldUpdateProjectSuccessfully" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -242,13 +245,27 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="default: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose/default/docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Docker.default: Compose Deployment" />
         <item itemvalue="JUnit.ProjectIntegrationTest" />
         <item itemvalue="JUnit.ProjectServiceImplTest" />
         <item itemvalue="JUnit.ProjectControllerTest" />
         <item itemvalue="JUnit.ProjectIntegrationTest.shouldReturnNotFoundWhenGettingProjectWithWrongOrganization" />
-        <item itemvalue="JUnit.ProjectIntegrationTest.shouldUpdateProjectSuccessfully" />
       </list>
     </recent_temporary>
   </component>
@@ -282,6 +299,10 @@
       <workItem from="1796074674425" duration="4697000" />
       <workItem from="1796144874092" duration="4117000" />
       <workItem from="1796157242305" duration="4425000" />
+      <workItem from="1796245815655" duration="720000" />
+      <workItem from="1796246731592" duration="27000" />
+      <workItem from="1796246803995" duration="17000" />
+      <workItem from="1796246855026" duration="6030000" />
     </task>
     <servers />
   </component>

@@ -1,7 +1,10 @@
+name: cloudops
+
 services:
-############### DATABASE SERVICE #####################
+
+  ############### DATABASE SERVICE #####################
   postgres:
-    image: postgres:15-alpine
+    image: postgres:17
     container_name: postgres
     ports:
       - "5432:5432"
@@ -14,35 +17,47 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     networks:
       - cloudops-net
 
 
+  ############### CONFIG SERVER #####################
 
-############### CONFIG SERVER SERVICE #####################
   configserver:
-    image: yassinandkingo/configserver
+    image: yassinandkingo/configserver:latest
+    pull_policy: never
+    build:
+      context: ../../configServer
+      dockerfile: Dockerfile
     container_name: configserver
     ports:
       - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: native
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: "file:/config-repo"
+      EUREKA_CLIENT_ENABLED: "false"
+    volumes:
+      - ../../cloudOps-configs:/config-repo:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 30s
     networks:
       - cloudops-net
-    environment:
-      SPRING_PROFILES_ACTIVE: native
-      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: "file:/config-repo"
-    volumes:
-      - ../../cloudOps-configs:/config-repo
 
 
+  ############### EUREKA SERVER #####################
 
-############### EUREKA SERVER SERVICE #####################
   eurekaserver:
-    image: yassinandkingo/eurekaserver
+    image: yassinandkingo/eurekaserver:latest
+    pull_policy: never
+    build:
+      context: ../../eurekaServer
+      dockerfile: Dockerfile
     container_name: eurekaserver
     ports:
       - "8070:8070"
@@ -51,34 +66,59 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 30s
     extends:
       file: common-config.yml
       service: common-microservice
     environment:
       SPRING_APPLICATION_NAME: "eurekaServer"
+    depends_on:
+      configserver:
+        condition: service_healthy
 
 
-############## CLOUDOPS SERVICES #####################
+  ############### PROJECT SERVICE #####################
+
   projectservice:
-    image: yassinandkingo/projectservice
-    container_name: projectservice
-    # Port 8080 is NOT mapped to the host to ensure it's only accessible via Gateway
+    image: yassinandkingo/projectservice:latest
+    pull_policy: never
+    build:
+      context: ../../projectService
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
     extends:
       file: common-config.yml
       service: common-microservice
     environment:
       SPRING_APPLICATION_NAME: "PROJECTSERVICE"
+      SPRING_CLOUD_CONFIG_NAME: "projectService"
       SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/projectDb"
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      EUREKA_INSTANCE_INSTANCE_ID: "PROJECTSERVICE:$${HOSTNAME}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
     depends_on:
+      configserver:
+        condition: service_healthy
       eurekaserver:
         condition: service_healthy
       postgres:
         condition: service_healthy
 
 
-############### GATEWAY SERVICE #####################
+  ############### GATEWAY SERVICE #####################
+
   gateway:
-    image: yassinandkingo/gateway
+    image: yassinandkingo/gateway:latest
+    pull_policy: never
+    build:
+      context: ../../gateway
+      dockerfile: Dockerfile
     container_name: gateway
     ports:
       - "8071:8071"
@@ -87,10 +127,27 @@ services:
       service: common-microservice
     environment:
       SPRING_APPLICATION_NAME: "gateway"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8071/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
     depends_on:
+      configserver:
+        condition: service_healthy
       eurekaserver:
         condition: service_healthy
+
+
+############### NETWORKS #####################
 
 networks:
   cloudops-net:
     driver: bridge
+
+
+############### VOLUMES #####################
+
+volumes:
+  pgdata:

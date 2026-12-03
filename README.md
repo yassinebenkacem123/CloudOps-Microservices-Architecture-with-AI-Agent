@@ -246,7 +246,7 @@ The project targets machines with approximately **16 GB RAM**. To avoid resource
 | `agent` | FastAPI AI Agent |
 | `extended` | Kafka, Keycloak, Infrastructure, Monitoring, Notifications |
 
-> **Setup commands will be added once the corresponding Docker Compose files exist.** No runnable setup is claimed yet.
+> The current Config Server, Eureka, Gateway, Project Service and PostgreSQL stack has an implemented local workflow. See [docs/local-development.md](docs/local-development.md) for the exact commands (`scripts/cloudops.ps1 build`, `up -d`, scaling, and lifecycle operations). Other profiles and services in this README remain planned.
 
 ## 🔐 Security Model
 

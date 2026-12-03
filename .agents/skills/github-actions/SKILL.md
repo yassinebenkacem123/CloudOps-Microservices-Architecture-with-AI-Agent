@@ -1,3 +1,8 @@
+---
+name: github-actions
+description: Use when creating or changing GitHub Actions CI workflows for CloudOps Java microservices, including the reusable-java-ci.yml workflow and path-filtered caller workflows.
+---
+
 # Skill: GitHub Actions for CloudOps
 
 ## Overview

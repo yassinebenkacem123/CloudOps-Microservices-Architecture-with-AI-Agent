@@ -3,4 +3,8 @@ spring:
     name: gateway
 
   config:
-    import: "configserver:http://localhost:8888"
+    import: "configserver:"
+
+  cloud:
+    config:
+      uri: "http://localhost:8888"
