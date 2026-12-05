@@ -5,22 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fbf42396-c922-48b3-9f2d-773b0d7dcee6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/DeploymentServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/DeploymentServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/config/JpaConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/config/JpaConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentController.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentLogController.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentLogController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentStepController.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentStepController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentLogRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentLogRepo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentRepo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentStepRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/repository/DeploymentStepRepo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/deploymentService/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/resources/graphql/deployment.graphqls" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/main/resources/graphql/deployment.graphqls" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/graphql/DeploymentGraphQlContractTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/graphql/DeploymentGraphQlContractTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentLogRepoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentLogRepoTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentRepoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentRepoTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentStepRepoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/test/java/com/cloudOps/deploymentService/repository/DeploymentStepRepoTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/deploymentService/src/test/resources/application-test.yml" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/src/test/resources/application-test.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -187,7 +172,7 @@
       <workItem from="1796336828850" duration="153000" />
       <workItem from="1796337053351" duration="88000" />
       <workItem from="1796423421285" duration="1714000" />
-      <workItem from="1796508843825" duration="2579000" />
+      <workItem from="1796508843825" duration="3039000" />
     </task>
     <servers />
   </component>
