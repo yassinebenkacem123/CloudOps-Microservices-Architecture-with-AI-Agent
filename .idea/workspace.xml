@@ -5,8 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fbf42396-c922-48b3-9f2d-773b0d7dcee6" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentLogController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/controller/DeploymentStepController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/deploymentService/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/deploymentService/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/src/main/java/com/cloudOps/deploymentService/services/impl/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/test-compile-out.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/test-out.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/test-output.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/test-run-out.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/deploymentService/test-run.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,8 +23,15 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="190" />
+    <option name="cachedIndexableFilesCount" value="201" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -128,6 +144,7 @@
       <workItem from="1796336828850" duration="153000" />
       <workItem from="1796337053351" duration="88000" />
       <workItem from="1796423421285" duration="1714000" />
+      <workItem from="1796508843825" duration="973000" />
     </task>
     <servers />
   </component>

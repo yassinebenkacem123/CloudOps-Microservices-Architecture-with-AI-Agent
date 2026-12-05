@@ -1,0 +1,96 @@
+type Query {
+    deployment(id: ID!): Deployment
+    deployments(projectId: ID!, page: Int = 0, size: Int = 20): DeploymentPage!
+}
+
+type Mutation {
+    triggerDeployment(input: TriggerDeploymentInput!): Deployment!
+    cancelDeployment(id: ID!): Deployment!
+    retryDeployment(id: ID!): Deployment!
+}
+
+input TriggerDeploymentInput {
+    projectId: ID!
+    environmentId: ID!
+    branch: String!
+}
+
+type Deployment {
+    deploymentId: ID!
+    organizationId: ID!
+    projectId: ID!
+    environmentId: ID!
+    branch: String!
+    commitSha: String
+    createdBy: String!
+    status: DeploymentStatus!
+    createdAt: String!
+    startedAt: String
+    finishedAt: String
+    steps: [DeploymentStep!]!
+    logs(page: Int = 0, size: Int = 50): DeploymentLogPage!
+}
+
+type DeploymentStep {
+    deploymentStepId: ID!
+    name: String!
+    stepOrder: Int!
+    status: DeploymentStepStatus!
+    startedAt: String
+    finishedAt: String
+}
+
+type DeploymentLog {
+    deploymentLogId: ID!
+    level: LogLevel!
+    message: String!
+    timestamp: String!
+}
+
+type DeploymentPage {
+    content: [Deployment!]!
+    page: Int!
+    size: Int!
+    totalElements: Long!
+    totalPages: Int!
+    hasNext: Boolean!
+    hasPrevious: Boolean!
+}
+
+type DeploymentLogPage {
+    content: [DeploymentLog!]!
+    page: Int!
+    size: Int!
+    totalElements: Long!
+    totalPages: Int!
+    hasNext: Boolean!
+    hasPrevious: Boolean!
+}
+
+enum DeploymentStatus {
+    PENDING
+    QUEUED
+    BUILDING
+    DEPLOYING
+    SUCCESS
+    FAILED
+    CANCELLED
+}
+
+enum DeploymentStepStatus {
+    PENDING
+    RUNNING
+    SUCCESS
+    FAILED
+    SKIPPED
+    CANCELLED
+}
+
+enum LogLevel {
+    DEBUG
+    INFO
+    WARN
+    ERROR
+}
+
+scalar Long
