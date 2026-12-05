@@ -4,8 +4,6 @@ spring:
       enabled: false
     discovery:
       enabled: false
-    loadbalancer:
-      enabled: false
   jpa:
     hibernate:
       ddl-auto: create-drop

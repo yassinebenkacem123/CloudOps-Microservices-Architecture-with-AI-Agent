@@ -8,7 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import jakarta.annotation.PostConstruct;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -26,7 +26,7 @@ class DeploymentRepoTest {
     @org.springframework.beans.factory.annotation.Autowired
     private DeploymentStepRepo deploymentStepRepo;
 
-    @org.springframework.beans.factory.annotationAutowired
+    @org.springframework.beans.factory.annotation.Autowired
     private DeploymentLogRepo deploymentLogRepo;
 
     @org.springframework.beans.factory.annotation.Autowired
@@ -76,6 +76,7 @@ class DeploymentRepoTest {
     }
 
     @Test
+    @Transactional
     void entityRelationshipsPreserved() {
         DeploymentStep step = new DeploymentStep();
         step.setName("Test step");
@@ -90,10 +91,10 @@ class DeploymentRepoTest {
         deployment.addStep(step);
         deploymentRepo.save(deployment);
 
-        // Reload from database and refresh to initialize lazy collection
+        entityManager.flush();
+        entityManager.clear();
         Deployment found = deploymentRepo.findById(deployment.getDeploymentId()).orElse(null);
         assertNotNull(found);
-        entityManager.refresh(found);
         assertEquals(1, found.getSteps().size());
     }
 }

@@ -23,11 +23,11 @@ import graphql.schema.GraphQLTypeUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.graphql.test.autoconfigure.GraphQlTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.core.ResolvableType;
 import org.springframework.graphql.data.GraphQlArgumentBinder;
 import org.springframework.graphql.execution.GraphQlSource;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.validation.BindException;
 
 import java.lang.reflect.RecordComponent;
@@ -41,8 +41,8 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@GraphQlTest
-@Import(GraphQLScalarConfig.class)
+@GraphQlTest(useDefaultFilters = false)
+@ContextConfiguration(classes = GraphQLScalarConfig.class)
 @ActiveProfiles("test")
 class DeploymentGraphQlContractTest {
 

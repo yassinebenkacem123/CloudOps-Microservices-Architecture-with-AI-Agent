@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.EntityManager;
 
 import java.util.UUID;
 
@@ -17,6 +19,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
 @ActiveProfiles("test")
 class DeploymentStepRepoTest {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    private EntityManager entityManager;
 
     @org.springframework.beans.factory.annotation.Autowired
     private DeploymentStepRepo deploymentStepRepo;
@@ -80,6 +85,7 @@ class DeploymentStepRepoTest {
     }
 
     @Test
+    @Transactional
     void persistStepWithParentDeployment() {
         Deployment deployment = new Deployment();
         deployment.setOrganizationId(UUID.randomUUID());
@@ -95,7 +101,8 @@ class DeploymentStepRepoTest {
         step.setDeployment(deployment);
         deploymentStepRepo.save(step);
 
-        // Reload from database
+        entityManager.flush();
+        entityManager.clear();
         Deployment found = deploymentRepo.findById(deployment.getDeploymentId()).orElse(null);
         assertNotNull(found);
         assertEquals(1, found.getSteps().size());

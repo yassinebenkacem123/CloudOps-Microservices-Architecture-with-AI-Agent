@@ -1,3 +1,13 @@
 spring:
   application:
     name: deploymentService
+  jpa:
+    open-in-view: false
+  cloud:
+    openfeign:
+      client:
+        config:
+          PROJECTSERVICE:
+            connectTimeout: 1000
+            readTimeout: 3000
+            loggerLevel: none
