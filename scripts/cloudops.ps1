@@ -29,12 +29,14 @@ $ErrorActionPreference = 'Stop'
 
 $script:Root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $script:ComposeFile = Join-Path $script:Root 'docker-compose\default\docker-compose.yml'
+$script:LocalComposeFile = Join-Path $script:Root 'docker-compose\default\docker-compose.local.yml'
 
 $script:ModuleImages = @(
     [pscustomobject]@{ Module = 'configServer'; Image = 'yassinandkingo/configserver:latest' }
     [pscustomobject]@{ Module = 'eurekaServer'; Image = 'yassinandkingo/eurekaserver:latest' }
     [pscustomobject]@{ Module = 'gateway'; Image = 'yassinandkingo/gateway:latest' }
     [pscustomobject]@{ Module = 'projectService'; Image = 'yassinandkingo/projectservice:latest' }
+    [pscustomobject]@{ Module = 'deploymentService'; Image = 'yassinandkingo/deploymentservice:latest' }
 )
 
 function Assert-DockerRunning {
@@ -53,7 +55,7 @@ function Invoke-Compose {
     $previousErrorAction = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        & docker compose -f $script:ComposeFile @ComposeArguments 2>&1 | ForEach-Object { Write-Host $_ }
+        & docker compose -f $script:ComposeFile -f $script:LocalComposeFile @ComposeArguments 2>&1 | ForEach-Object { Write-Host $_ }
         $composeExitCode = $LASTEXITCODE
     }
     finally {
@@ -95,10 +97,10 @@ Usage:
   .\scripts\cloudops.ps1 down
   .\scripts\cloudops.ps1 ps
   .\scripts\cloudops.ps1 logs -f
-  .\scripts\cloudops.ps1 config
+  .\scripts\cloudops.ps1 config -q
 
 Notes:
-  - 'up' builds all four images from their Dockerfiles before starting Compose.
+  - 'up' builds all five application images from their Dockerfiles before starting Compose.
   - 'build' only builds and verifies the images.
   - 'start' and 'restart' use 'docker compose up -d' so Config Server and
     Eureka health/dependency ordering is honored. They never rebuild.

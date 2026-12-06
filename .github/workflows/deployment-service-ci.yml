@@ -1,0 +1,136 @@
+name: Deployment Service CI
+
+on:
+  push:
+    branches: [main, deployment-service]
+    paths:
+      - 'deploymentService/**'
+      - 'cloudOps-configs/deploymentService.yml'
+      - 'docker-compose/default/common-config.yml'
+      - '.github/workflows/deployment-service-ci.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify Deployment Service
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+          persist-credentials: false
+
+      # Keep the check present on every PR to main, even when the build is skipped.
+      - name: Check for Deployment Service changes
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            changes=$(git diff --name-only --no-renames "$BASE_SHA...$HEAD_SHA" -- \
+              deploymentService/ \
+              cloudOps-configs/deploymentService.yml \
+              docker-compose/default/common-config.yml \
+              .github/workflows/deployment-service-ci.yml)
+            if [[ -z "$changes" ]]; then
+              echo 'No Deployment Service changes. Build and tests skipped.'
+              echo 'relevant=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'relevant=true' >> "$GITHUB_OUTPUT"
+
+      - name: Read Java version from the POM
+        if: steps.scope.outputs.relevant == 'true'
+        id: java
+        working-directory: deploymentService
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from xml.etree import ElementTree
+
+          version = ElementTree.parse('pom.xml').findtext('{*}properties/{*}java.version', '').strip()
+          if not version.isascii() or not version.isdecimal():
+              raise SystemExit('Expected a Java feature version in pom.xml properties/java.version')
+          print(f'version={version}')
+          PY
+
+      - name: Set up Temurin and Maven cache
+        if: steps.scope.outputs.relevant == 'true'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java.outputs.version }}
+          cache: maven
+          cache-dependency-path: |
+            deploymentService/pom.xml
+            deploymentService/.mvn/wrapper/maven-wrapper.properties
+
+      - name: Check Docker for PostgreSQL Testcontainers
+        if: steps.scope.outputs.relevant == 'true'
+        run: docker info --format '{{.ServerVersion}}'
+
+      - name: Compile, run unit tests, package and verify integration tests
+        if: steps.scope.outputs.relevant == 'true'
+        id: maven
+        working-directory: deploymentService
+        run: bash ./mvnw -B clean verify -Dspring.profiles.active=test
+
+      - name: Upload Surefire and Failsafe reports
+        if: ${{ !cancelled() && (steps.maven.outcome == 'success' || steps.maven.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: deployment-service-test-reports
+          path: |
+            deploymentService/target/surefire-reports/
+            deploymentService/target/failsafe-reports/
+          retention-days: 5
+
+      - name: Upload combined JaCoCo coverage
+        if: ${{ !cancelled() && (steps.maven.outcome == 'success' || steps.maven.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: deployment-service-coverage
+          path: deploymentService/target/site/jacoco/
+          if-no-files-found: ${{ steps.maven.outcome == 'success' && 'error' || 'ignore' }}
+          retention-days: 5
+
+      - name: Verify the executable Spring Boot JAR
+        if: steps.maven.outcome == 'success'
+        id: jar
+        working-directory: deploymentService
+        run: |
+          shopt -s nullglob
+          jars=(target/deploymentService-*.jar)
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            echo 'Expected exactly one Deployment Service JAR in target/.' >&2
+            exit 1
+          fi
+          manifest=$(unzip -p "${jars[0]}" META-INF/MANIFEST.MF)
+          grep -Fx 'Main-Class: org.springframework.boot.loader.launch.JarLauncher' <<< "${manifest//$'\r'/}"
+          grep '^Start-Class: ' <<< "$manifest"
+          echo "path=deploymentService/${jars[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the executable JAR
+        if: steps.jar.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: deployment-service-jar
+          path: ${{ steps.jar.outputs.path }}
+          if-no-files-found: error
+          retention-days: 5

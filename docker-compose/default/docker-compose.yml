@@ -6,8 +6,6 @@ services:
   postgres:
     image: postgres:17
     container_name: postgres
-    ports:
-      - "5432:5432"
     environment:
       POSTGRES_DB: projectDb
       POSTGRES_USER: root
@@ -19,6 +17,7 @@ services:
       retries: 5
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./init-deployment-db.sql:/docker-entrypoint-initdb.d/init-deployment-db.sql:ro
     networks:
       - cloudops-net
 
@@ -32,8 +31,6 @@ services:
       context: ../../configServer
       dockerfile: Dockerfile
     container_name: configserver
-    ports:
-      - "8888:8888"
     environment:
       SPRING_PROFILES_ACTIVE: native
       SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: "file:/config-repo"
@@ -59,8 +56,6 @@ services:
       context: ../../eurekaServer
       dockerfile: Dockerfile
     container_name: eurekaserver
-    ports:
-      - "8070:8070"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8070/actuator/health"]
       interval: 10s
@@ -110,6 +105,39 @@ services:
       postgres:
         condition: service_healthy
 
+  deploymentservice:
+    image: yassinandkingo/deploymentservice:latest
+    pull_policy: never
+    build:
+      context: ../../deploymentService
+      dockerfile: Dockerfile
+    expose:
+      - "8083"
+    extends:
+      file: common-config.yml
+      service: common-microservice
+    environment:
+      SPRING_APPLICATION_NAME: "DEPLOYMENTSERVICE"
+      SPRING_CLOUD_CONFIG_NAME: "deploymentService"
+      SPRING_CONFIG_IMPORT: "configserver:"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/deploymentDb"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      EUREKA_INSTANCE_INSTANCE_ID: "DEPLOYMENTSERVICE:$${HOSTNAME}:8083"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    depends_on:
+      configserver:
+        condition: service_healthy
+      eurekaserver:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
 
   ############### GATEWAY SERVICE #####################
 
@@ -127,8 +155,10 @@ services:
       service: common-microservice
     environment:
       SPRING_APPLICATION_NAME: "gateway"
+      MANAGEMENT_SERVER_ADDRESS: "127.0.0.1"
+      MANAGEMENT_SERVER_PORT: "8072"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8071/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8072/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -151,3 +181,4 @@ networks:
 
 volumes:
   pgdata:
+  deploymentdata:

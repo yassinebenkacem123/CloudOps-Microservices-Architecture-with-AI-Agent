@@ -12,6 +12,7 @@ Each application module has a multi-stage Dockerfile:
 | `eurekaServer` | `eurekaServer/Dockerfile` | `yassinandkingo/eurekaserver:latest` |
 | `gateway` | `gateway/Dockerfile` | `yassinandkingo/gateway:latest` |
 | `projectService` | `projectService/Dockerfile` | `yassinandkingo/projectservice:latest` |
+| `deploymentService` | `deploymentService/Dockerfile` | `yassinandkingo/deploymentservice:latest` |
 
 The build stage uses `maven:3.9-eclipse-temurin-17` to compile and package the module. The runtime stage uses `eclipse-temurin:17-jre-jammy`, which includes `curl` for the Compose health checks, and runs the application as a non-root user.
 
@@ -19,7 +20,7 @@ The Compose services reference these Dockerfiles through `build:` sections. Imag
 
 ## Prerequisites
 
-- Docker Desktop with Docker Compose v2 or newer
+- Docker Desktop with Docker Compose v2 or newer and Docker Engine 28 or newer for loopback-only port publishing
 - Internet access for the first image build (Maven dependencies and base images)
 - Windows PowerShell 5.1 or PowerShell 7+ for the optional wrapper
 
@@ -48,7 +49,7 @@ Run from the repository root:
 .\scripts\cloudops.ps1 logs -f
 
 # Validate the rendered Compose configuration
-.\scripts\cloudops.ps1 config
+.\scripts\cloudops.ps1 config -q
 ```
 
 Extra arguments after `up`, `start`, or `restart` are forwarded to `docker compose up`. Extra arguments after `stop`, `down`, `ps`, or `logs` are forwarded to that Compose command.
@@ -61,18 +62,22 @@ Extra arguments after `up`, `start`, or `restart` are forwarded to `docker compo
 
 ## Direct Docker Compose usage
 
-The Compose file can be used directly:
+The base Compose file publishes only Gateway port `8071`. Use this file alone where infrastructure ports must stay private.
 
 ```powershell
 docker compose -f docker-compose/default/docker-compose.yml build
-docker compose -f docker-compose/default/docker-compose.yml up -d
+docker compose -f docker-compose/default/docker-compose.yml up -d --wait
 ```
 
-`docker compose up -d` builds an application image when it is missing. Use `--build` when source has changed and you want to rebuild explicitly:
+The PowerShell wrapper includes the local overlay, which binds PostgreSQL `5432`, Eureka `8070`, and Config Server `8888` to `127.0.0.1` for IDE and database tools. The overlay also enables the existing Deployment GraphQL `local` profile and binds its application listener to container port `8083`. Use this overlay on trusted development hosts. The base file keeps the development GraphQL resolvers disabled pending verified identity and authorization. Use both files to get the wrapper behavior from Compose directly.
 
 ```powershell
-docker compose -f docker-compose/default/docker-compose.yml up -d --build
+$local = @('-f', 'docker-compose/default/docker-compose.yml', '-f', 'docker-compose/default/docker-compose.local.yml')
+docker compose @local up -d --build --wait
+docker compose @local up -d --force-recreate gateway
 ```
+
+If an existing `cloudops_cloudops-net` was created with different settings, use `.\scripts\cloudops.ps1 down` followed by `.\scripts\cloudops.ps1 up -d --wait` to recreate the network while preserving the PostgreSQL volume.
 
 ## Raw Docker builds
 
@@ -83,19 +88,72 @@ docker build -t yassinandkingo/configserver:latest configServer
 docker build -t yassinandkingo/eurekaserver:latest eurekaServer
 docker build -t yassinandkingo/gateway:latest gateway
 docker build -t yassinandkingo/projectservice:latest projectService
+docker build -t yassinandkingo/deploymentservice:latest deploymentService
 ```
-
-Each module has a `.dockerignore` that excludes `target/`, IDE files, and the Maven wrapper files from the build context.
 
 ## Startup order
 
 `docker-compose/default/docker-compose.yml` enforces:
 
-1. `postgres`, `configserver`, and `eurekaserver` start and pass their health checks.
-2. `projectservice` waits for PostgreSQL, Config Server, and Eureka.
+1. `postgres` and `configserver` start independently. `eurekaserver` waits for Config Server.
+2. `projectservice` and `deploymentservice` wait for PostgreSQL, Config Server, and Eureka.
 3. `gateway` waits for Config Server and Eureka.
 
 Config Server mounts `cloudOps-configs/` read-only at `/config-repo`. PostgreSQL data is stored in the named volume `cloudops_pgdata`.
+
+PostgreSQL creates `projectDb` and `deploymentDb` on a fresh volume. On an existing volume, check the database list and create `deploymentDb` once if it is missing. The init script only runs during fresh initialization.
+
+```powershell
+$base = @('-f', 'docker-compose/default/docker-compose.yml')
+docker compose @base up -d --wait postgres
+docker compose @base exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -lqt'
+# Run only when deploymentDb is missing.
+docker compose @base exec -T postgres sh -c 'createdb -U "$POSTGRES_USER" deploymentDb'
+.\scripts\cloudops.ps1 up -d --wait
+```
+
+## Gateway network boundary
+
+The previous committed Compose configuration published Gateway alongside Config Server, Eureka, and PostgreSQL, and enabled automatic discovery routes. Deployment Service ran separately in the host development workflow.
+
+```mermaid
+flowchart LR
+    Client -->|8071| Gateway
+    Client -->|8888| Config[Config Server]
+    Client -->|8070| Eureka
+    Client -->|5432| Postgres[(PostgreSQL)]
+    Gateway -->|Explicit and discovery routes| Project[Project Service]
+    IDE[Host-local development] -->|8082| Deployment[Deployment Service]
+```
+
+The base Compose configuration now uses one user-defined `cloudops-net` bridge. Compose normally names it `cloudops_cloudops-net`, using the project name as the prefix.
+
+```mermaid
+flowchart LR
+    Client -->|8071| Gateway
+    subgraph cloudops-net
+        Gateway -->|Eureka and LoadBalancer| Project[Project Service 8080]
+        Gateway -->|Eureka and LoadBalancer| Deployment[Deployment Service 8083]
+        Deployment -->|OpenFeign PROJECTSERVICE| Project
+        Gateway --> Config[Config Server]
+        Gateway --> Eureka
+        Project --> Config
+        Project --> Eureka
+        Deployment --> Config
+        Deployment --> Eureka
+        Project --> ProjectDB[(projectDb)]
+        Deployment --> DeploymentDB[(deploymentDb)]
+    end
+    Deployment -->|Outbound HTTPS| Providers[Git providers and registries]
+```
+
+Docker's bridge firewall and default NAT block unsolicited external traffic to unpublished ports. `expose` documents the container ports. The bridge keeps outbound connections available and gives each business container a single reachable IP to advertise to Eureka. Each replica has a hostname-based instance ID. The Gateway keeps the existing Project REST routes and forwards `POST /deploymentservice/graphql` to `/graphql`. Automatic discovery routes are disabled. The Gateway health check uses its own container loopback listener on `8072`. [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/)
+
+Both business services share the bridge with supporting services. A peer container or Docker host administrator can reach private addresses. Network isolation does not authenticate callers or establish organization membership. Before Internet exposure, add TLS, verified OIDC identity, resource-level authorization in each service, and a service identity for sensitive Feign calls. Replace local PostgreSQL defaults with managed secrets and least-privilege database roles.
+
+### IntelliJ IDEA
+
+Applications started from IntelliJ listen on the host, where Compose port mappings have no effect. For host-only debugging, bind to `127.0.0.1` with `SERVER_ADDRESS` or use Deployment Service's `local` profile on `8082`. Run dependent business applications and the Gateway on the host if they need to reach host-loopback registrations. A container's loopback address refers to that container. Stop host-run business applications before using Docker to verify direct access is blocked.
 
 ## Horizontal scaling
 
@@ -112,12 +170,16 @@ The script forwards `--scale` unchanged.
 ## Verification examples
 
 ```powershell
-docker compose -f docker-compose/default/docker-compose.yml ps
-Invoke-RestMethod http://localhost:8888/projectService/default
+$local = @('-f', 'docker-compose/default/docker-compose.yml', '-f', 'docker-compose/default/docker-compose.local.yml')
+docker compose @local config -q
+docker compose @local ps
+docker network inspect cloudops_cloudops-net
+.\scripts\verify-gateway-network.ps1 -Live -Local
 Invoke-RestMethod http://localhost:8070/eureka/apps -Headers @{ Accept = 'application/json' }
-Invoke-WebRequest 'http://localhost:8071/projectservice/api/v1/project/getAll?organizationId=00000000-0000-0000-0000-000000000000'
-docker compose -f docker-compose/default/docker-compose.yml logs -f projectservice
+docker compose @local exec -T deploymentservice curl -fsS http://configserver:8888/actuator/health
 ```
+
+The verification script checks the rendered port policy in both configurations, inspects business container bindings, and makes read-only Project REST and Deployment GraphQL requests. After scaling Project Service, check for two distinct `UP` Eureka instances. The GraphQL history query uses a generated organization UUID in `X-Organization-Id`. To verify a successful Feign call, run the trigger operation from the [Deployment Service fixtures](../deploymentService/README.md) with dedicated project, repository, and environment records in a test database.
 
 ## Limitations
 
@@ -125,4 +187,4 @@ docker compose -f docker-compose/default/docker-compose.yml logs -f projectservi
 - Image builds skip tests (`-DskipTests`). Run `.\mvnw.cmd -B verify` in each module or the CI workflow for verification.
 - The first build downloads Maven dependencies and base images; later builds reuse Docker layer caches.
 - Application images are local-only. Build them before starting the stack if the images are absent.
-- Scaling is supported for `projectservice`. Other services use fixed container names and are not scaled in this workflow.
+- Project Service and Deployment Service have no fixed container names. This workflow uses Project Service replicas to verify load balancing.

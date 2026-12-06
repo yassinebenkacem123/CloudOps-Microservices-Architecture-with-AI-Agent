@@ -1,8 +1,11 @@
 spring:
   config:
-    import: ""
+    import: "file:../cloudOps-configs/gateway.yml"
   cloud:
     config:
       enabled: false
     discovery:
       enabled: false
+eureka:
+  client:
+    enabled: false

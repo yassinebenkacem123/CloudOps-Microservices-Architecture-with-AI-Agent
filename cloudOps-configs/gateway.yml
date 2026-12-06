@@ -13,8 +13,7 @@ spring:
     gateway:
       discovery:
         locator:
-          enabled: true
-          lower-case-service-id: true
+          enabled: false
       routes:
         - id: project-service-route
           uri: lb://PROJECTSERVICE
@@ -22,10 +21,16 @@ spring:
             - Path=/projectservice/api/v1/project/**,/projectservice/api/v1/projects/**
           filters:
             - StripPrefix=1
+        - id: deployment-service-route
+          uri: lb://DEPLOYMENTSERVICE
+          predicates:
+            - Path=/deploymentservice/graphql
+          filters:
+            - StripPrefix=1
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8070/eureka/
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8070/eureka/}
     fetch-registry: true
     register-with-eureka: true
