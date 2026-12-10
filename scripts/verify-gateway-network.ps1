@@ -57,12 +57,34 @@ foreach ($includeLocal in @($false, $true)) {
     if ($services.deploymentservice.environment.SPRING_PROFILES_ACTIVE -ne $expectedProfile) {
         throw 'Deployment GraphQL development resolvers must be enabled only by the local overlay.'
     }
+
+    $dbInit = $services.'deployment-db-init'
+    if ($services.deploymentservice.depends_on.'deployment-db-init'.condition -ne 'service_completed_successfully' -or
+        $dbInit.depends_on.postgres.condition -ne 'service_healthy' -or
+        $dbInit.image -ne $services.postgres.image -or
+        $null -eq $dbInit.networks.PSObject.Properties['cloudops-net']) {
+        throw 'Deployment Service must wait for database setup on the healthy PostgreSQL server.'
+    }
+    $dataVolume = @($services.postgres.volumes | Where-Object { $_.target -eq '/var/lib/postgresql/data' })
+    $sqlMount = @($dbInit.volumes | Where-Object { $_.target -eq '/init-deployment-db.sql' })
+    if ($dataVolume.Count -ne 1 -or $dataVolume[0].source -ne 'pgdata' -or
+        $sqlMount.Count -ne 1 -or $sqlMount[0].type -ne 'bind' -or -not $sqlMount[0].read_only -or
+        -not (Test-Path -LiteralPath $sqlMount[0].source -PathType Leaf) -or
+        $services.deploymentservice.environment.SPRING_DATASOURCE_URL -ne 'jdbc:postgresql://postgres:5432/deploymentDb') {
+        throw 'Deployment database setup must use the existing PostgreSQL volume and a read-only SQL file.'
+    }
 }
-Write-Host 'PASS: Base and local Compose port policy.'
+Write-Host 'PASS: Base and local Compose port policy and deployment database configuration.'
 
 if ($Live) {
     $compose = $base
     if ($Local) { $compose += $localOverlay }
+    $database = 'SELECT current_database();' | & docker compose @compose exec -T postgres sh -ec `
+        'exec psql -X -At -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d deploymentDb'
+    if ($LASTEXITCODE -ne 0 -or $database -ne 'deploymentDb') {
+        throw 'Expected deploymentDb to accept PostgreSQL queries.'
+    }
+    Write-Host 'PASS: deploymentDb accepts PostgreSQL queries.'
     foreach ($service in 'projectservice', 'deploymentservice') {
         $ids = & docker compose @compose ps -q $service
         if ($LASTEXITCODE -ne 0 -or -not $ids) { throw "$service is not running." }

@@ -4,20 +4,41 @@ services:
 
   ############### DATABASE SERVICE #####################
   postgres:
-    image: postgres:17
+    image: &postgres-image postgres:17
     container_name: postgres
-    environment:
+    environment: &postgres-environment
       POSTGRES_DB: projectDb
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U root -d projectDb"]
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 10s
       timeout: 5s
       retries: 5
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./init-deployment-db.sql:/docker-entrypoint-initdb.d/init-deployment-db.sql:ro
+    networks:
+      - cloudops-net
+
+  deployment-db-init:
+    image: *postgres-image
+    environment: *postgres-environment
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - >-
+        PGPASSWORD="$$POSTGRES_PASSWORD" exec psql --host=postgres
+        --username="$$POSTGRES_USER" --dbname=postgres --no-password
+        --no-psqlrc --set=ON_ERROR_STOP=1 --file=/init-deployment-db.sql
+    volumes:
+      - type: bind
+        source: ./init-deployment-db.sql
+        target: /init-deployment-db.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - cloudops-net
 
@@ -105,6 +126,7 @@ services:
       postgres:
         condition: service_healthy
 
+  ############### DEPLOYMENT SERVICE #####################
   deploymentservice:
     image: yassinandkingo/deploymentservice:latest
     pull_policy: never
@@ -135,8 +157,8 @@ services:
         condition: service_healthy
       eurekaserver:
         condition: service_healthy
-      postgres:
-        condition: service_healthy
+      deployment-db-init:
+        condition: service_completed_successfully
 
 
   ############### GATEWAY SERVICE #####################
@@ -181,4 +203,3 @@ networks:
 
 volumes:
   pgdata:
-  deploymentdata:

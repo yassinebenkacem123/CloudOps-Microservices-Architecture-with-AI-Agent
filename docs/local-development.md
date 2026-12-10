@@ -96,20 +96,18 @@ docker build -t yassinandkingo/deploymentservice:latest deploymentService
 `docker-compose/default/docker-compose.yml` enforces:
 
 1. `postgres` and `configserver` start independently. `eurekaserver` waits for Config Server.
-2. `projectservice` and `deploymentservice` wait for PostgreSQL, Config Server, and Eureka.
-3. `gateway` waits for Config Server and Eureka.
+2. `projectservice` waits for PostgreSQL, Config Server, and Eureka. `deployment-db-init` waits for PostgreSQL to accept TCP connections, then creates `deploymentDb` if it is missing.
+3. `deploymentservice` waits for successful database setup, Config Server, and Eureka.
+4. `gateway` waits for Config Server and Eureka.
 
 Config Server mounts `cloudOps-configs/` read-only at `/config-repo`. PostgreSQL data is stored in the named volume `cloudops_pgdata`.
 
-PostgreSQL creates `projectDb` and `deploymentDb` on a fresh volume. On an existing volume, check the database list and create `deploymentDb` once if it is missing. The init script only runs during fresh initialization.
+PostgreSQL initializes `projectDb` on a fresh volume. The one-shot `deployment-db-init` service handles `deploymentDb` on both fresh and existing volumes. It keeps the existing database and its data if the database already exists. An `Exited (0)` status for this service is expected.
 
 ```powershell
-$base = @('-f', 'docker-compose/default/docker-compose.yml')
-docker compose @base up -d --wait postgres
-docker compose @base exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -lqt'
-# Run only when deploymentDb is missing.
-docker compose @base exec -T postgres sh -c 'createdb -U "$POSTGRES_USER" deploymentDb'
 .\scripts\cloudops.ps1 up -d --wait
+.\scripts\cloudops.ps1 ps -a
+.\scripts\cloudops.ps1 logs deployment-db-init
 ```
 
 ## Gateway network boundary
