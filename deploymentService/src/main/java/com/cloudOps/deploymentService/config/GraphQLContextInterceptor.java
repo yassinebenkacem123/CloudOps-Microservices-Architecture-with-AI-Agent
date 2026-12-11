@@ -3,7 +3,6 @@ package com.cloudOps.deploymentService.config;
 import graphql.ExecutionResultImpl;
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
-import org.springframework.context.annotation.Profile;
 import org.springframework.graphql.execution.ErrorType;
 import org.springframework.graphql.server.WebGraphQlInterceptor;
 import org.springframework.graphql.server.WebGraphQlRequest;
@@ -17,7 +16,6 @@ import java.util.Map;
 import java.util.UUID;
 
 @Component
-@Profile({"local", "test"})
 public class GraphQLContextInterceptor implements WebGraphQlInterceptor {
 
     private static final String ORGANIZATION_HEADER = "X-Organization-Id";

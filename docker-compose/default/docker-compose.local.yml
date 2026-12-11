@@ -1,20 +1,9 @@
 services:
-  postgres:
-    ports:
-      - "127.0.0.1:5432:5432"
-  deployment-db:
-    ports:
-      - "127.0.0.1:5433:5432"
   configserver:
     ports:
       - "127.0.0.1:8888:8888"
-  eurekaserver:
-    ports:
-      - "127.0.0.1:8070:8070"
   deploymentservice:
     environment:
-      # The local GraphQL resolvers use a development organization header.
-      SPRING_PROFILES_ACTIVE: "local"
       SPRING_CLOUD_CONFIG_ENABLED: "true"
       SERVER_ADDRESS: "0.0.0.0"
       SERVER_PORT: "8083"

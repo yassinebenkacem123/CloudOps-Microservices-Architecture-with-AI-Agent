@@ -7,6 +7,8 @@ services:
   postgres:
     image: &postgres-image postgres:17
     container_name: projectDb
+    ports:
+      - "127.0.0.1:5432:5432"
     environment:
       <<: &postgres-credentials
         POSTGRES_USER: root
@@ -29,6 +31,8 @@ services:
   deployment-db:
     image: *postgres-image
     container_name: deploymentDb
+    ports:
+      - "127.0.0.1:5433:5432"
     environment:
       <<: *postgres-credentials
       POSTGRES_DB: deploymentDb
@@ -73,6 +77,8 @@ services:
       context: ../../eurekaServer
       dockerfile: Dockerfile
     container_name: eurekaserver
+    ports:
+      - "127.0.0.1:8070:8070"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8070/actuator/health"]
       interval: 10s

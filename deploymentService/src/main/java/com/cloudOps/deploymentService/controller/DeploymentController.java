@@ -6,7 +6,6 @@ import com.cloudOps.deploymentService.dto.TriggerDeploymentInput;
 import com.cloudOps.deploymentService.services.IDeploymentService;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
-import org.springframework.context.annotation.Profile;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.ContextValue;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
@@ -16,7 +15,6 @@ import org.springframework.stereotype.Controller;
 import java.util.UUID;
 
 @Controller
-@Profile({"local", "test"})
 public class DeploymentController {
 
     private final IDeploymentService deploymentService;

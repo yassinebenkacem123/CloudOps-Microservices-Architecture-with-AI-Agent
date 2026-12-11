@@ -62,14 +62,22 @@ Extra arguments after `up`, `start`, or `restart` are forwarded to `docker compo
 
 ## Direct Docker Compose usage
 
-The base Compose file publishes only Gateway port `8071`. Use this file alone where infrastructure ports must stay private.
+The base Compose file publishes Gateway port `8071` and binds the following ports to `127.0.0.1` for tools running on the Docker host.
+
+| Service | Host | Port | Database name |
+| --- | --- | --- | --- |
+| Eureka | `127.0.0.1` | `8070` | |
+| Project PostgreSQL | `127.0.0.1` | `5432` | `projectDb` |
+| Deployment PostgreSQL | `127.0.0.1` | `5433` | `deploymentDb` |
+
+Open the [Eureka dashboard](http://localhost:8070/) in a browser. For SQLelectron, select PostgreSQL and use the host, port, database name, and credentials for the corresponding database.
 
 ```powershell
 docker compose -f docker-compose/default/docker-compose.yml build
 docker compose -f docker-compose/default/docker-compose.yml up -d --wait
 ```
 
-The PowerShell wrapper includes the local overlay, which binds `projectDb` on `5432`, `deploymentDb` on `5433`, Eureka on `8070`, and Config Server on `8888` to `127.0.0.1` for IDE and database tools. The overlay also enables the existing Deployment GraphQL `local` profile and binds its application listener to container port `8083`. Use this overlay on trusted development hosts. The base file keeps the development GraphQL resolvers disabled pending verified identity and authorization. Use both files to get the wrapper behavior from Compose directly.
+The PowerShell wrapper includes the local overlay, which also binds Config Server on `8888` to `127.0.0.1` and binds Deployment Service's application listener to container port `8083`. Deployment GraphQL resolvers and the organization header check are active in every profile. Use this overlay on trusted development hosts. Use both files to get the wrapper behavior from Compose directly.
 
 ```powershell
 $local = @('-f', 'docker-compose/default/docker-compose.yml', '-f', 'docker-compose/default/docker-compose.local.yml')
@@ -150,7 +158,7 @@ Both business services share the bridge with supporting services. A peer contain
 
 ### IntelliJ IDEA
 
-Applications started from IntelliJ listen on the host, where Compose port mappings have no effect on their HTTP listeners. Set `SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:5433/deploymentDb` when running Deployment Service from IntelliJ against Compose. For host-only debugging, bind to `127.0.0.1` with `SERVER_ADDRESS` or use Deployment Service's `local` profile on `8082`. Run dependent business applications and the Gateway on the host if they need to reach host-loopback registrations. A container's loopback address refers to that container. Stop host-run business applications before using Docker to verify direct access is blocked.
+Applications started from IntelliJ listen on the host, where Compose port mappings have no effect on their HTTP listeners. Set `SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:5433/deploymentDb` when running Deployment Service from IntelliJ against Compose. For host-only debugging, bind to `127.0.0.1` with `SERVER_ADDRESS` and set `SERVER_PORT=8082`. Run dependent business applications and the Gateway on the host if they need to reach host-loopback registrations. A container's loopback address refers to that container. Stop host-run business applications before using Docker to verify direct access is blocked.
 
 ## Horizontal scaling
 

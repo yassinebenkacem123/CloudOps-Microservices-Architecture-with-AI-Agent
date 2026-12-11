@@ -3,7 +3,7 @@
 ## Local setup
 
 1. Start the existing Config Server, Eureka Server, Project Service, and Gateway on the host. Give Deployment Service a separate local PostgreSQL database.
-2. In the Deployment Service shell set `SPRING_PROFILES_ACTIVE=local`, `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `SPRING_JPA_HIBERNATE_DDL_AUTO=update`, and `EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://localhost:8070/eureka/`. Use `update` only for a dedicated local database.
+2. In the Deployment Service shell set `SPRING_CLOUD_CONFIG_ENABLED=false`, `SERVER_ADDRESS=127.0.0.1`, `SERVER_PORT=8082`, `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `SPRING_JPA_HIBERNATE_DDL_AUTO=update`, and `EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://localhost:8070/eureka/`. Use `update` only for a dedicated local database. Disable Config Server only when it is not running locally; otherwise leave it enabled and let it supply the port.
 3. Start Deployment Service with `.\mvnw.cmd spring-boot:run` from this module. In Postman use POST `http://localhost:8082/graphql` first. After Eureka shows `DEPLOYMENTSERVICE`, a host-run Gateway can forward POST `http://localhost:8071/deploymentservice/graphql` via its explicit route. For the Docker workflow, use the Gateway URL from the start. See [local development](../docs/local-development.md).
 4. Set `Content-Type: application/json`, `Accept: application/graphql-response+json`, and `X-Organization-Id: {{organizationId}}`. In Postman choose **Body → GraphQL**, select one operation, and provide its variables as JSON. Treat the organization header and temporary `dev-user` identity as local fixtures. Local mode binds to loopback.
 

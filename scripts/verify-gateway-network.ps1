@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $composeDir = Join-Path $PSScriptRoot '..\docker-compose\default'
 $base = @('-p', $ProjectName, '-f', (Join-Path $composeDir 'docker-compose.yml'))
 $localOverlay = @('-f', (Join-Path $composeDir 'docker-compose.local.yml'))
-$supportPorts = @{ postgres = 5432; 'deployment-db' = 5433; configserver = 8888; eurekaserver = 8070 }
+$supportPorts = @{ postgres = 5432; 'deployment-db' = 5433; eurekaserver = 8070 }
 $databases = @(
     @{ Service = 'postgres'; Name = 'projectDb'; Volume = 'pgdata'; Client = 'projectservice' }
     @{ Service = 'deployment-db'; Name = 'deploymentDb'; Volume = 'deployment-pgdata'; Client = 'deploymentservice' }
@@ -38,12 +38,13 @@ foreach ($includeLocal in @($false, $true)) {
             }
             default {
                 $port = $supportPorts[$service.Name]
-                if ($includeLocal -and $port) {
+                if ($includeLocal -and $service.Name -eq 'configserver') { $port = 8888 }
+                if ($port) {
                     $targetPort = if ($service.Name -eq 'deployment-db') { 5432 } else { $port }
                     if ($ports.Count -ne 1 -or $ports[0].published -ne [string] $port -or
                         $ports[0].target -ne $targetPort -or $ports[0].host_ip -ne '127.0.0.1' -or
                         $ports[0].protocol -ne 'tcp') {
-                        throw "$($service.Name) must publish only its loopback management port."
+                        throw "$($service.Name) must publish only its expected loopback port."
                     }
                 } elseif ($ports.Count -ne 0) {
                     throw "$($service.Name) must have no published ports."
@@ -86,13 +87,23 @@ Write-Host 'PASS: Base and local Compose port policy and database configuration.
 if ($Live) {
     $compose = $base
     if ($Local) { $compose += $localOverlay }
+    $dashboard = Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:8070/' -TimeoutSec 10
+    if ($dashboard.StatusCode -ne 200 -or $dashboard.Content -notmatch 'Eureka') {
+        throw 'Eureka must serve its dashboard on the host loopback port.'
+    }
+    Write-Host 'PASS: Eureka dashboard is reachable from the host.'
+
     foreach ($database in $databases) {
+        $port = $supportPorts[$database.Service]
+        if (-not (Test-NetConnection -ComputerName 127.0.0.1 -Port $port -InformationLevel Quiet -WarningAction SilentlyContinue)) {
+            throw "$($database.Name) must accept host TCP connections on port $port."
+        }
         $name = 'SELECT current_database();' | & docker compose @compose exec -T $database.Service sh -ec `
             'PGPASSWORD="$POSTGRES_PASSWORD" exec psql -X -w -At -v ON_ERROR_STOP=1 -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
         if ($LASTEXITCODE -ne 0 -or $name -cne $database.Name) {
             throw "Expected $($database.Name) to accept PostgreSQL queries over TCP."
         }
-        Write-Host "PASS: $($database.Name) accepts PostgreSQL queries over TCP."
+        Write-Host "PASS: $($database.Name) accepts host TCP connections and PostgreSQL queries."
     }
     foreach ($service in 'projectservice', 'deploymentservice') {
         $ids = & docker compose @compose ps -q $service
