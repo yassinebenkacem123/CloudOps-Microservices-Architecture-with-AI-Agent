@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="78bdc82e-661e-48b7-8bfb-a2bc5297315f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose/default/docker-compose.local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose/default/docker-compose.local.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose/default/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose/default/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose/default/init-deployment-db.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/local-development.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/local-development.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/verify-gateway-network.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/verify-gateway-network.ps1" afterDir="false" />
-    </list>
+    <list default="true" id="78bdc82e-661e-48b7-8bfb-a2bc5297315f" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -133,7 +126,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796937302448</updated>
       <workItem from="1796937305565" duration="3471000" />
-      <workItem from="1796986913739" duration="3816000" />
+      <workItem from="1796986913739" duration="4081000" />
     </task>
     <servers />
   </component>
