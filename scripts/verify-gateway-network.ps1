@@ -10,7 +10,11 @@ $ErrorActionPreference = 'Stop'
 $composeDir = Join-Path $PSScriptRoot '..\docker-compose\default'
 $base = @('-p', $ProjectName, '-f', (Join-Path $composeDir 'docker-compose.yml'))
 $localOverlay = @('-f', (Join-Path $composeDir 'docker-compose.local.yml'))
-$supportPorts = @{ postgres = 5432; configserver = 8888; eurekaserver = 8070 }
+$supportPorts = @{ postgres = 5432; 'deployment-db' = 5433; configserver = 8888; eurekaserver = 8070 }
+$databases = @(
+    @{ Service = 'postgres'; Name = 'projectDb'; Volume = 'pgdata'; Client = 'projectservice' }
+    @{ Service = 'deployment-db'; Name = 'deploymentDb'; Volume = 'deployment-pgdata'; Client = 'deploymentservice' }
+)
 
 foreach ($includeLocal in @($false, $true)) {
     $compose = $base
@@ -35,8 +39,9 @@ foreach ($includeLocal in @($false, $true)) {
             default {
                 $port = $supportPorts[$service.Name]
                 if ($includeLocal -and $port) {
+                    $targetPort = if ($service.Name -eq 'deployment-db') { 5432 } else { $port }
                     if ($ports.Count -ne 1 -or $ports[0].published -ne [string] $port -or
-                        $ports[0].target -ne $port -or $ports[0].host_ip -ne '127.0.0.1' -or
+                        $ports[0].target -ne $targetPort -or $ports[0].host_ip -ne '127.0.0.1' -or
                         $ports[0].protocol -ne 'tcp') {
                         throw "$($service.Name) must publish only its loopback management port."
                     }
@@ -58,33 +63,37 @@ foreach ($includeLocal in @($false, $true)) {
         throw 'Deployment GraphQL development resolvers must be enabled only by the local overlay.'
     }
 
-    $dbInit = $services.'deployment-db-init'
-    if ($services.deploymentservice.depends_on.'deployment-db-init'.condition -ne 'service_completed_successfully' -or
-        $dbInit.depends_on.postgres.condition -ne 'service_healthy' -or
-        $dbInit.image -ne $services.postgres.image -or
-        $null -eq $dbInit.networks.PSObject.Properties['cloudops-net']) {
-        throw 'Deployment Service must wait for database setup on the healthy PostgreSQL server.'
+    if ($null -ne $services.PSObject.Properties['deployment-db-init']) {
+        throw 'The separate deployment database must initialize without a one-shot service.'
     }
-    $dataVolume = @($services.postgres.volumes | Where-Object { $_.target -eq '/var/lib/postgresql/data' })
-    $sqlMount = @($dbInit.volumes | Where-Object { $_.target -eq '/init-deployment-db.sql' })
-    if ($dataVolume.Count -ne 1 -or $dataVolume[0].source -ne 'pgdata' -or
-        $sqlMount.Count -ne 1 -or $sqlMount[0].type -ne 'bind' -or -not $sqlMount[0].read_only -or
-        -not (Test-Path -LiteralPath $sqlMount[0].source -PathType Leaf) -or
-        $services.deploymentservice.environment.SPRING_DATASOURCE_URL -ne 'jdbc:postgresql://postgres:5432/deploymentDb') {
-        throw 'Deployment database setup must use the existing PostgreSQL volume and a read-only SQL file.'
+    foreach ($database in $databases) {
+        $server = $services.($database.Service)
+        $application = $services.($database.Client)
+        $dataVolume = @($server.volumes | Where-Object { $_.target -eq '/var/lib/postgresql/data' })
+        $jdbcUrl = "jdbc:postgresql://$($database.Service):5432/$($database.Name)"
+        if ($server.container_name -cne $database.Name -or $server.environment.POSTGRES_DB -cne $database.Name -or
+            $null -eq $server.networks.PSObject.Properties['cloudops-net'] -or
+            $dataVolume.Count -ne 1 -or $dataVolume[0].type -ne 'volume' -or
+            $dataVolume[0].source -ne $database.Volume -or
+            $application.environment.SPRING_DATASOURCE_URL -cne $jdbcUrl -or
+            $application.depends_on.($database.Service).condition -ne 'service_healthy') {
+            throw "$($database.Client) must use its own healthy PostgreSQL container and named data volume."
+        }
     }
 }
-Write-Host 'PASS: Base and local Compose port policy and deployment database configuration.'
+Write-Host 'PASS: Base and local Compose port policy and database configuration.'
 
 if ($Live) {
     $compose = $base
     if ($Local) { $compose += $localOverlay }
-    $database = 'SELECT current_database();' | & docker compose @compose exec -T postgres sh -ec `
-        'exec psql -X -At -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d deploymentDb'
-    if ($LASTEXITCODE -ne 0 -or $database -ne 'deploymentDb') {
-        throw 'Expected deploymentDb to accept PostgreSQL queries.'
+    foreach ($database in $databases) {
+        $name = 'SELECT current_database();' | & docker compose @compose exec -T $database.Service sh -ec `
+            'PGPASSWORD="$POSTGRES_PASSWORD" exec psql -X -w -At -v ON_ERROR_STOP=1 -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+        if ($LASTEXITCODE -ne 0 -or $name -cne $database.Name) {
+            throw "Expected $($database.Name) to accept PostgreSQL queries over TCP."
+        }
+        Write-Host "PASS: $($database.Name) accepts PostgreSQL queries over TCP."
     }
-    Write-Host 'PASS: deploymentDb accepts PostgreSQL queries.'
     foreach ($service in 'projectservice', 'deploymentservice') {
         $ids = & docker compose @compose ps -q $service
         if ($LASTEXITCODE -ne 0 -or -not $ids) { throw "$service is not running." }

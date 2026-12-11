@@ -69,7 +69,7 @@ docker compose -f docker-compose/default/docker-compose.yml build
 docker compose -f docker-compose/default/docker-compose.yml up -d --wait
 ```
 
-The PowerShell wrapper includes the local overlay, which binds PostgreSQL `5432`, Eureka `8070`, and Config Server `8888` to `127.0.0.1` for IDE and database tools. The overlay also enables the existing Deployment GraphQL `local` profile and binds its application listener to container port `8083`. Use this overlay on trusted development hosts. The base file keeps the development GraphQL resolvers disabled pending verified identity and authorization. Use both files to get the wrapper behavior from Compose directly.
+The PowerShell wrapper includes the local overlay, which binds `projectDb` on `5432`, `deploymentDb` on `5433`, Eureka on `8070`, and Config Server on `8888` to `127.0.0.1` for IDE and database tools. The overlay also enables the existing Deployment GraphQL `local` profile and binds its application listener to container port `8083`. Use this overlay on trusted development hosts. The base file keeps the development GraphQL resolvers disabled pending verified identity and authorization. Use both files to get the wrapper behavior from Compose directly.
 
 ```powershell
 $local = @('-f', 'docker-compose/default/docker-compose.yml', '-f', 'docker-compose/default/docker-compose.local.yml')
@@ -95,19 +95,18 @@ docker build -t yassinandkingo/deploymentservice:latest deploymentService
 
 `docker-compose/default/docker-compose.yml` enforces:
 
-1. `postgres` and `configserver` start independently. `eurekaserver` waits for Config Server.
-2. `projectservice` waits for PostgreSQL, Config Server, and Eureka. `deployment-db-init` waits for PostgreSQL to accept TCP connections, then creates `deploymentDb` if it is missing.
-3. `deploymentservice` waits for successful database setup, Config Server, and Eureka.
-4. `gateway` waits for Config Server and Eureka.
+1. The `projectDb` and `deploymentDb` PostgreSQL containers and Config Server start independently. Eureka waits for Config Server.
+2. Each business service waits for its own PostgreSQL database to accept queries, and for Config Server and Eureka to become healthy.
+3. `gateway` waits for Config Server and Eureka.
 
-Config Server mounts `cloudOps-configs/` read-only at `/config-repo`. PostgreSQL data is stored in the named volume `cloudops_pgdata`.
+Config Server mounts `cloudOps-configs/` read-only at `/config-repo`. The `postgres` Compose service runs the `projectDb` container with the existing `cloudops_pgdata` volume. The `deployment-db` Compose service runs the `deploymentDb` container with a separate `cloudops_deployment-pgdata` volume. PostgreSQL creates each database when its volume is first initialized.
 
-PostgreSQL initializes `projectDb` on a fresh volume. The one-shot `deployment-db-init` service handles `deploymentDb` on both fresh and existing volumes. It keeps the existing database and its data if the database already exists. An `Exited (0)` status for this service is expected.
+On an upgrade from the shared PostgreSQL container, any legacy `deploymentDb` data stays in `cloudops_pgdata`. If that data is needed, back up and restore the legacy database into the new container before restarting Deployment Service. The previous one-shot initializer exits successfully with status `Exited (0)` and may still appear in Docker Desktop as a stopped container.
 
 ```powershell
 .\scripts\cloudops.ps1 up -d --wait
 .\scripts\cloudops.ps1 ps -a
-.\scripts\cloudops.ps1 logs deployment-db-init
+.\scripts\cloudops.ps1 logs postgres deployment-db
 ```
 
 ## Gateway network boundary
@@ -151,7 +150,7 @@ Both business services share the bridge with supporting services. A peer contain
 
 ### IntelliJ IDEA
 
-Applications started from IntelliJ listen on the host, where Compose port mappings have no effect. For host-only debugging, bind to `127.0.0.1` with `SERVER_ADDRESS` or use Deployment Service's `local` profile on `8082`. Run dependent business applications and the Gateway on the host if they need to reach host-loopback registrations. A container's loopback address refers to that container. Stop host-run business applications before using Docker to verify direct access is blocked.
+Applications started from IntelliJ listen on the host, where Compose port mappings have no effect on their HTTP listeners. Set `SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:5433/deploymentDb` when running Deployment Service from IntelliJ against Compose. For host-only debugging, bind to `127.0.0.1` with `SERVER_ADDRESS` or use Deployment Service's `local` profile on `8082`. Run dependent business applications and the Gateway on the host if they need to reach host-loopback registrations. A container's loopback address refers to that container. Stop host-run business applications before using Docker to verify direct access is blocked.
 
 ## Horizontal scaling
 

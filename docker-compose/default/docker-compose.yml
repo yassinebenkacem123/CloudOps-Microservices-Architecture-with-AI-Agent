@@ -2,16 +2,22 @@ name: cloudops
 
 services:
 
-  ############### DATABASE SERVICE #####################
+  ############### DATABASE SERVICES #####################
+  # Keep the existing Compose service key and volume for Project Service.
   postgres:
     image: &postgres-image postgres:17
-    container_name: postgres
-    environment: &postgres-environment
+    container_name: projectDb
+    environment:
+      <<: &postgres-credentials
+        POSTGRES_USER: root
+        POSTGRES_PASSWORD: root
       POSTGRES_DB: projectDb
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: root
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+    healthcheck: &postgres-healthcheck
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -w -h 127.0.0.1
+          -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Atc 'SELECT 1'
       interval: 10s
       timeout: 5s
       retries: 5
@@ -20,25 +26,15 @@ services:
     networks:
       - cloudops-net
 
-  deployment-db-init:
+  deployment-db:
     image: *postgres-image
-    environment: *postgres-environment
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - >-
-        PGPASSWORD="$$POSTGRES_PASSWORD" exec psql --host=postgres
-        --username="$$POSTGRES_USER" --dbname=postgres --no-password
-        --no-psqlrc --set=ON_ERROR_STOP=1 --file=/init-deployment-db.sql
+    container_name: deploymentDb
+    environment:
+      <<: *postgres-credentials
+      POSTGRES_DB: deploymentDb
+    healthcheck: *postgres-healthcheck
     volumes:
-      - type: bind
-        source: ./init-deployment-db.sql
-        target: /init-deployment-db.sql
-        read_only: true
-        bind:
-          create_host_path: false
-    depends_on:
-      postgres:
-        condition: service_healthy
+      - deployment-pgdata:/var/lib/postgresql/data
     networks:
       - cloudops-net
 
@@ -142,7 +138,7 @@ services:
       SPRING_APPLICATION_NAME: "DEPLOYMENTSERVICE"
       SPRING_CLOUD_CONFIG_NAME: "deploymentService"
       SPRING_CONFIG_IMPORT: "configserver:"
-      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/deploymentDb"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://deployment-db:5432/deploymentDb"
       SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
       EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
       EUREKA_INSTANCE_INSTANCE_ID: "DEPLOYMENTSERVICE:$${HOSTNAME}:8083"
@@ -157,8 +153,8 @@ services:
         condition: service_healthy
       eurekaserver:
         condition: service_healthy
-      deployment-db-init:
-        condition: service_completed_successfully
+      deployment-db:
+        condition: service_healthy
 
 
   ############### GATEWAY SERVICE #####################
@@ -203,3 +199,4 @@ networks:
 
 volumes:
   pgdata:
+  deployment-pgdata:
