@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="project-logo.png" alt="CloudOps logo" width="240" />
+
 # ☁️ CloudOps
 
 ### AI-Powered Cloud Infrastructure Management Platform
