@@ -27,15 +27,6 @@
 
 The project is also a hands-on engineering lab for **Spring Boot microservices, distributed systems, DevOps, cloud infrastructure, and agentic AI**. It is designed to run incrementally on a development machine with **16 GB RAM**, with optional low-cost cloud experiments.
 
-### 🎯 Goals
-
-- Design independently deployable services with clear domain boundaries and data ownership.
-- Build secure APIs with centralized authentication and role-based authorization.
-- Combine synchronous REST calls with asynchronous domain events.
-- Orchestrate deployment workflows reliably, including retries and failure recovery.
-- Provide an AI agent that can **inspect, explain, propose, and request** infrastructure actions safely.
-- Practice automated testing, CI/CD, containerization, Kubernetes, infrastructure as code, and observability.
-- Keep the project approachable through phased implementation and selective local startup.
 
 ## ✨ Planned Features
 
@@ -303,16 +294,6 @@ Most development and testing will run locally. The optional AWS budget target is
 - AI agent tool calling, human-in-the-loop approval, and safe execution
 - Containers, orchestration, infrastructure as code, CI/CD, and GitOps
 - Observability, resilience, testing, and cloud cost awareness
-
-## 🤝 Contributing
-
-The project is in its early design stage. Contribution guidelines, issue templates, and coding conventions will be added as implementation begins.
-
-## 📄 License
-
-**Not yet selected.** A license file will be added before the project is offered for reuse under an explicit open-source license.
-
----
 
 <div align="center">
 
